@@ -3,7 +3,6 @@ import os
 
 from dotenv import load_dotenv
 from openai import OpenAI
-from typing_extensions import Iterable
 
 
 def main():
