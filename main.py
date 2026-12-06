@@ -24,7 +24,7 @@ def main():
 
     response = client.chat.completions.create(
         model="openrouter/free",
-        messages=messages,
+        messages=messages,  # pyright: ignore[reportArgumentType]
     )
     if response.usage == None:
         raise RuntimeError
