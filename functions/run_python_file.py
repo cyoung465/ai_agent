@@ -1,6 +1,5 @@
 import os
 import subprocess
-from sys import stderr
 
 
 def run_python_file(
