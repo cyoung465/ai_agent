@@ -27,3 +27,21 @@ def get_file_content(working_directory: str, file_path: str) -> str:
 
     except Exception as error:
         return f"Error: {error}"
+
+
+schema_get_file_content = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Returns the content of a file up to a maximum amount of characters(currently 10_000) provided the file exists within the working directory. Includes a blurb at the end noting if the file had to be truncated.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the file to retrieve relative to the working directory",
+                },
+            },
+        },
+    },
+}

@@ -26,3 +26,25 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
 
     except Exception as error:
         return f"Error: {error}"
+
+
+schema_write_file = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Function to write to a file - takes a path to a file(relative to the working directory) and a string of content as parameters. DOES NOT APPEND - SETS NEW CONTENT/OVERWRITES",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the file to be written, relative to the working directory",
+                },
+                "content": {
+                    "type": "str",
+                    "description": "String of content to be written to the file",
+                },
+            },
+        },
+    },
+}

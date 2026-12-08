@@ -50,3 +50,26 @@ def run_python_file(
 
     except Exception as error:
         return f"Error: executing Python file: {error}"
+
+
+schema_run_python_file = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Using a subprocess, runs the python file provided by the file_path parameter, passing in the (optional) arguments provided in the args parameter. Returns a string containing the STDOUT and STDERR results from running the file.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the python file to run, relative to the working directory",
+                },
+                "args": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional list containing strings of arguments to be passed when running the python file",
+                },
+            },
+        },
+    },
+}
