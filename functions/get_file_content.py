@@ -42,6 +42,7 @@ schema_get_file_content = {
                     "description": "Path to the file to retrieve relative to the working directory",
                 },
             },
+            "required": ["file_path"],
         },
     },
 }

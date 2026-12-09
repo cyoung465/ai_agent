@@ -45,6 +45,7 @@ schema_write_file = {
                     "description": "String of content to be written to the file",
                 },
             },
+            "required": ["file_path", "content"],
         },
     },
 }

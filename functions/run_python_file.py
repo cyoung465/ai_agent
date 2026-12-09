@@ -69,6 +69,7 @@ schema_run_python_file = {
                     "items": {"type": "string"},
                     "description": "Optional list containing strings of arguments to be passed when running the python file",
                 },
+                "required": ["file_path"],
             },
         },
     },
