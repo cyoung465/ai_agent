@@ -1,11 +1,12 @@
 import argparse
-import json
 import os
+import sys
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
 from call_function import available_functions, call_function
+from config import MAX_AGENT_LOOPS
 from prompts import system_prompt
 
 
@@ -26,30 +27,36 @@ def main():
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": args.user_prompt},
     ]
+    for i in range(MAX_AGENT_LOOPS):
+        response = client.chat.completions.create(
+            model="openrouter/free",
+            messages=messages,  # pyright: ignore[reportArgumentType]
+            tools=available_functions,  # pyright: ignore[reportArgumentType]
+        )
+        if response.usage == None:
+            raise RuntimeError
 
-    response = client.chat.completions.create(
-        model="openrouter/free",
-        messages=messages,  # pyright: ignore[reportArgumentType]
-        tools=available_functions,  # pyright: ignore[reportArgumentType]
-    )
-    if response.usage == None:
-        raise RuntimeError
+        if args.verbose:
+            print(f"User prompt: {args.user_prompt}")
+            print(f"Prompt tokens: {response.usage.prompt_tokens}")
+            print(f"Response tokens: {response.usage.completion_tokens}")
 
-    if args.verbose:
-        print(f"User prompt: {args.user_prompt}")
-        print(f"Prompt tokens: {response.usage.prompt_tokens}")
-        print(f"Response tokens: {response.usage.completion_tokens}")
-
-    message = response.choices[0].message
-    if message.tool_calls:
-        for tool_call in message.tool_calls:
-            result_message = call_function(tool_call, args.verbose)
-            if not result_message["content"]:
-                raise Exception("Tool call result missing content")
-            if args.verbose:
-                print(f"-> {result_message['content']}")
-    else:
-        print(message.content)
+        message = response.choices[0].message
+        messages.append(message)
+        if not message.tool_calls:
+            print(message.content)
+            break
+        else:
+            for tool_call in message.tool_calls:
+                result_message = call_function(tool_call, args.verbose)
+                if not result_message["content"]:
+                    raise Exception("Tool call result missing content")
+                if args.verbose:
+                    print(f"-> {result_message['content']}")
+                messages.append(result_message)
+        if i == 20:
+            print("Maximum loop iterations reached")
+            sys.exit(1)
 
 
 if __name__ == "__main__":
